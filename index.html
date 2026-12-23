@@ -18,20 +18,20 @@
     <style>
         body {
             font-family: 'Noto Sans KR', sans-serif;
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
-            color: #f8fafc;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+            color: #451a03;
             overflow-x: hidden;
         }
         .font-display {
             font-family: 'Black Han Sans', sans-serif;
         }
-        /* Glassmorphism */
+        /* Glassmorphism - Gold Light Theme */
         .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            box-shadow: 0 20px 40px -15px rgba(180, 83, 9, 0.18);
         }
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
@@ -39,15 +39,15 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.5);
+            background: rgba(254, 243, 199, 0.6);
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb {
-            background: rgba(99, 102, 241, 0.5);
+            background: rgba(217, 119, 6, 0.5);
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: rgba(99, 102, 241, 0.8);
+            background: rgba(180, 83, 9, 0.8);
         }
         /* Pointer Animation */
         .pointer-bounce {
@@ -75,13 +75,13 @@
             animation: slideUpFade 0.5s ease-out forwards;
             opacity: 0;
         }
-        /* Glowing button */
+        /* Glowing button - Gold */
         .btn-glow {
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.45);
             transition: all 0.2s ease;
         }
         .btn-glow:hover {
-            box-shadow: 0 0 30px rgba(99, 102, 241, 0.9);
+            box-shadow: 0 12px 32px rgba(217, 119, 6, 0.65);
             transform: translateY(-2px);
         }
         .btn-glow:active {
@@ -100,32 +100,32 @@
     <!-- 상단 헤더 -->
     <header class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 mb-6">
         <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center shadow-lg shadow-amber-500/30">
                 <i data-lucide="sparkles" class="w-7 h-7 text-white"></i>
             </div>
             <div>
-                <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-white flex items-center gap-2">
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-amber-950 flex items-center gap-2">
                     스마트 교실 룰렛 & 모둠 편성기
                 </h1>
-                <p class="text-xs md:text-sm text-indigo-300">교실 TV 최적화 • 공정한 발표자 뽑기 & 자동 모둠 구성</p>
+                <p class="text-xs md:text-sm text-amber-700 font-medium">교실 TV 최적화 • 공정한 발표자 뽑기 & 자동 모둠 구성</p>
             </div>
         </div>
 
         <!-- 모드 전환 탭 및 유틸리티 버튼 -->
         <div class="flex items-center gap-3 flex-wrap">
             <div class="glass-panel p-1.5 rounded-2xl flex items-center gap-1">
-                <button id="tab-roulette" onclick="switchMode('roulette')" class="px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all bg-indigo-600 text-white shadow-md flex items-center gap-2">
+                <button id="tab-roulette" onclick="switchMode('roulette')" class="px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all bg-gradient-to-r from-amber-500 to-yellow-600 text-white shadow-md flex items-center gap-2">
                     <i data-lucide="disc" class="w-4 h-4"></i> 발표자 룰렛
                 </button>
-                <button id="tab-groups" onclick="switchMode('groups')" class="px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all text-slate-300 hover:text-white flex items-center gap-2">
+                <button id="tab-groups" onclick="switchMode('groups')" class="px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all text-amber-800 hover:text-amber-950 flex items-center gap-2">
                     <i data-lucide="users" class="w-4 h-4"></i> 모둠 나누기
                 </button>
             </div>
 
-            <button id="btn-sound" onclick="toggleSound()" title="소리 켜기/끄기" class="glass-panel p-3 rounded-2xl text-indigo-300 hover:text-white hover:bg-slate-700/50 transition">
+            <button id="btn-sound" onclick="toggleSound()" title="소리 켜기/끄기" class="glass-panel p-3 rounded-2xl text-amber-700 hover:text-amber-950 hover:bg-amber-100/80 transition">
                 <i data-lucide="volume-2" class="w-5 h-5"></i>
             </button>
-            <button onclick="toggleFullscreen()" title="전체화면 전환" class="glass-panel p-3 rounded-2xl text-indigo-300 hover:text-white hover:bg-slate-700/50 transition hidden sm:block">
+            <button onclick="toggleFullscreen()" title="전체화면 전환" class="glass-panel p-3 rounded-2xl text-amber-700 hover:text-amber-950 hover:bg-amber-100/80 transition hidden sm:block">
                 <i data-lucide="maximize" class="w-5 h-5"></i>
             </button>
         </div>
@@ -137,51 +137,51 @@
         <!-- 왼쪽 패널: 학생 명단 관리 (공통) -->
         <section class="lg:col-span-4 glass-panel rounded-3xl p-5 md:p-6 flex flex-col gap-4 h-full">
             <div class="flex items-center justify-between">
-                <h2 class="text-lg font-bold flex items-center gap-2 text-indigo-200">
-                    <i data-lucide="clipboard-list" class="w-5 h-5"></i> 학생 명단
+                <h2 class="text-lg font-bold flex items-center gap-2 text-amber-900">
+                    <i data-lucide="clipboard-list" class="w-5 h-5 text-amber-600"></i> 학생 명단
                 </h2>
-                <span id="student-count-badge" class="bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-bold px-3 py-1 rounded-full">
+                <span id="student-count-badge" class="bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">
                     총 0명
                 </span>
             </div>
 
-            <p class="text-xs text-slate-400 leading-relaxed">
+            <p class="text-xs text-amber-800/80 leading-relaxed">
                 이름을 줄바꿈, 쉼표(,), 또는 공백으로 구분해 붙여넣으세요.<br>
                 (엑셀/나이스 명단을 그대로 복사해 붙여넣어도 됩니다!)
             </p>
 
             <textarea id="student-input" rows="8" placeholder="예시:&#10;김민수&#10;이서연&#10;박지훈&#10;최유진..." 
-                class="w-full bg-slate-900/70 border border-slate-700 rounded-2xl p-4 text-sm md:text-base text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition resize-none flex-1 min-h-[200px]"></textarea>
+                class="w-full bg-amber-50/80 border border-amber-200 rounded-2xl p-4 text-sm md:text-base text-amber-950 placeholder-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 transition resize-none flex-1 min-h-[200px]"></textarea>
 
             <div class="flex flex-wrap gap-2">
-                <button onclick="applyStudentList()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg">
+                <button onclick="applyStudentList()" class="flex-1 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
                     <i data-lucide="check-circle-2" class="w-4 h-4"></i> 명단 적용하기
                 </button>
-                <button onclick="loadSampleNames()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold py-3 px-4 rounded-xl transition text-sm">
+                <button onclick="loadSampleNames()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300/60 font-semibold py-3 px-4 rounded-xl transition text-sm">
                     예시 채우기
                 </button>
-                <button onclick="clearNames()" class="bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/30 font-semibold py-3 px-3 rounded-xl transition" title="명단 비우기">
+                <button onclick="clearNames()" class="bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-300 font-semibold py-3 px-3 rounded-xl transition" title="명단 비우기">
                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <!-- 발표자 룰렛 전용 옵션 (룰렛 탭일 때만 표시) -->
-            <div id="roulette-options" class="border-t border-slate-700/80 pt-4 mt-2 flex flex-col gap-3">
+            <div id="roulette-options" class="border-t border-amber-200/80 pt-4 mt-2 flex flex-col gap-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-sm font-medium text-slate-300">뽑힌 학생 제외하기</span>
+                    <span class="text-sm font-medium text-amber-900">뽑힌 학생 제외하기</span>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="opt-remove-winner" class="sr-only peer" checked>
-                        <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500"></div>
+                        <div class="w-11 h-6 bg-amber-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
                     </label>
                 </div>
                 
                 <!-- 뽑힌 기록 -->
                 <div id="history-container" class="hidden">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-slate-400">최근 발표자 기록</span>
-                        <button onclick="resetHistory()" class="text-xs text-indigo-400 hover:text-indigo-300 underline">명단 복구/초기화</button>
+                        <span class="text-xs font-bold text-amber-800">최근 발표자 기록</span>
+                        <button onclick="resetHistory()" class="text-xs text-amber-600 hover:text-amber-800 font-semibold underline">명단 복구/초기화</button>
                     </div>
-                    <div id="history-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 bg-slate-900/50 rounded-xl border border-slate-700/50">
+                    <div id="history-list" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-2 bg-amber-50/80 rounded-xl border border-amber-200">
                         <!-- 기록 뱃지가 추가됨 -->
                     </div>
                 </div>
@@ -196,30 +196,30 @@
                 
                 <!-- 룰렛 캔버스 & 화살표 컨테이너 -->
                 <div class="relative flex items-center justify-center w-full max-w-[460px] aspect-square">
-                    <!-- 외부 네온 링 장식 -->
-                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 p-2 shadow-[0_0_50px_rgba(99,102,241,0.4)]">
-                        <div class="w-full h-full rounded-full bg-slate-900"></div>
+                    <!-- 외부 골드 링 장식 -->
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-amber-600 via-yellow-300 to-amber-500 p-2.5 shadow-[0_0_50px_rgba(245,158,11,0.45)]">
+                        <div class="w-full h-full rounded-full bg-amber-50"></div>
                     </div>
                     
                     <!-- 룰렛 캔버스 -->
-                    <canvas id="roulette-canvas" class="relative z-10 w-[94%] h-[94%] rounded-full drop-shadow-2xl"></canvas>
+                    <canvas id="roulette-canvas" class="relative z-10 w-[94%] h-[94%] rounded-full drop-shadow-xl"></canvas>
 
                     <!-- 중앙 허브 장식 -->
-                    <div class="absolute z-20 w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-white to-slate-200 border-4 border-indigo-900 shadow-xl flex items-center justify-center cursor-pointer hover:scale-105 transition" onclick="spinRoulette()">
-                        <span class="text-indigo-900 font-black text-xs md:text-sm">GO!</span>
+                    <div class="absolute z-20 w-14 h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-600 border-4 border-white shadow-xl flex items-center justify-center cursor-pointer hover:scale-105 transition" onclick="spinRoulette()">
+                        <span class="text-amber-950 font-black text-xs md:text-sm">GO!</span>
                     </div>
 
                     <!-- 오른쪽 당첨 가리킴 화살표 (포인터) -->
-                    <div id="roulette-pointer" class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 z-30 drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]">
+                    <div id="roulette-pointer" class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 z-30 drop-shadow-[0_4px_10px_rgba(180,83,9,0.4)]">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M2 12L20 3L16 12L20 21L2 12Z" fill="#f43f5e" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M2 12L20 3L16 12L20 21L2 12Z" fill="#d97706" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
                         </svg>
                     </div>
                 </div>
 
                 <!-- 룰렛 실행 버튼 -->
                 <div class="flex items-center gap-4 mt-2">
-                    <button id="btn-spin" onclick="spinRoulette()" class="btn-glow bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-display text-2xl md:text-3xl tracking-wider px-12 py-4 rounded-2xl border border-white/20 flex items-center gap-3">
+                    <button id="btn-spin" onclick="spinRoulette()" class="btn-glow bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 text-white font-display text-2xl md:text-3xl tracking-wider px-12 py-4 rounded-2xl border border-yellow-200/60 flex items-center gap-3">
                         <i data-lucide="play" class="w-7 h-7 fill-current"></i> 룰렛 돌리기!
                     </button>
                 </div>
@@ -228,28 +228,28 @@
             <!-- [모드 2] 모둠 나누기 화면 -->
             <div id="view-groups" class="w-full hidden flex-col gap-6 h-full">
                 <!-- 모둠 설정 컨트롤 바 -->
-                <div class="w-full bg-slate-900/60 border border-slate-700/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="w-full bg-amber-50/90 border border-amber-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
                     <div class="flex flex-wrap items-center gap-4">
                         <div class="flex items-center gap-2">
-                            <span class="text-sm font-bold text-slate-300">나누기 기준:</span>
-                            <select id="group-criteria" class="bg-slate-800 border border-slate-600 text-white text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <span class="text-sm font-bold text-amber-900">나누기 기준:</span>
+                            <select id="group-criteria" class="bg-white border border-amber-300 text-amber-950 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
                                 <option value="numGroups">모둠 수 기준</option>
                                 <option value="perGroup">모둠당 인원수 기준</option>
                             </select>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="adjustGroupValue(-1)" class="w-9 h-9 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center">-</button>
-                            <input type="number" id="group-value" value="4" min="1" max="50" class="w-16 bg-slate-800 border border-slate-600 text-white text-center font-bold text-lg rounded-xl py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                            <button onclick="adjustGroupValue(1)" class="w-9 h-9 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold flex items-center justify-center">+</button>
-                            <span id="group-value-label" class="text-sm font-bold text-indigo-300">개 모둠</span>
+                            <button onclick="adjustGroupValue(-1)" class="w-9 h-9 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold flex items-center justify-center">-</button>
+                            <input type="number" id="group-value" value="4" min="1" max="50" class="w-16 bg-white border border-amber-300 text-amber-950 text-center font-bold text-lg rounded-xl py-1 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <button onclick="adjustGroupValue(1)" class="w-9 h-9 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold flex items-center justify-center">+</button>
+                            <span id="group-value-label" class="text-sm font-bold text-amber-800">개 모둠</span>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button onclick="generateGroups()" class="btn-glow bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-2.5 px-6 rounded-xl flex items-center gap-2">
+                        <button onclick="generateGroups()" class="btn-glow bg-gradient-to-r from-amber-500 to-yellow-600 text-white font-bold py-2.5 px-6 rounded-xl flex items-center gap-2">
                             <i data-lucide="shuffle" class="w-4 h-4"></i> 모둠 섞기 / 생성
                         </button>
-                        <button onclick="copyGroupsToClipboard()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 transition" title="결과 복사">
+                        <button onclick="copyGroupsToClipboard()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold py-2.5 px-4 rounded-xl flex items-center gap-2 transition" title="결과 복사">
                             <i data-lucide="copy" class="w-4 h-4"></i> 복사
                         </button>
                     </div>
@@ -257,8 +257,8 @@
 
                 <!-- 모둠 결과 카드 그리드 -->
                 <div id="groups-result" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 w-full max-h-[460px] overflow-y-auto pr-1">
-                    <div class="col-span-full flex flex-col items-center justify-center py-20 text-slate-400">
-                        <i data-lucide="users" class="w-16 h-16 mb-4 opacity-30"></i>
+                    <div class="col-span-full flex flex-col items-center justify-center py-20 text-amber-700/70">
+                        <i data-lucide="users" class="w-16 h-16 mb-4 opacity-40"></i>
                         <p class="text-lg font-medium">상단의 [모둠 섞기 / 생성] 버튼을 눌러주세요!</p>
                     </div>
                 </div>
@@ -268,23 +268,23 @@
     </main>
 
     <!-- 당첨자 발표 모달 (전체화면 TV 최적화) -->
-    <div id="winner-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="animate-pop-in bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-indigo-400/50 rounded-[2.5rem] p-8 md:p-12 max-w-xl w-full text-center shadow-[0_0_100px_rgba(99,102,241,0.5)] relative overflow-hidden">
+    <div id="winner-modal" class="fixed inset-0 z-50 bg-amber-950/60 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="animate-pop-in bg-gradient-to-b from-amber-50 to-amber-100 border-4 border-amber-400 rounded-[2.5rem] p-8 md:p-12 max-w-xl w-full text-center shadow-[0_0_80px_rgba(245,158,11,0.5)] relative overflow-hidden">
             <!-- 상단 장식 빛 -->
-            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-indigo-500/30 blur-3xl rounded-full"></div>
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-24 bg-yellow-300/50 blur-3xl rounded-full"></div>
             
-            <p class="text-indigo-300 font-bold tracking-widest uppercase text-sm md:text-base mb-2 relative z-10">
+            <p class="text-amber-700 font-bold tracking-widest uppercase text-sm md:text-base mb-2 relative z-10">
                 🎉 오늘의 발표자 🎉
             </p>
-            <div id="winner-name" class="font-display text-6xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-white to-pink-300 py-4 drop-shadow-lg relative z-10 break-keep">
+            <div id="winner-name" class="font-display text-6xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-yellow-600 to-orange-600 py-4 drop-shadow-sm relative z-10 break-keep">
                 홍길동
             </div>
             
             <div class="mt-8 flex flex-wrap justify-center gap-3 relative z-10">
-                <button onclick="closeWinnerModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-lg px-8 py-3.5 rounded-2xl shadow-lg transition flex items-center gap-2">
+                <button onclick="closeWinnerModal()" class="bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-bold text-lg px-8 py-3.5 rounded-2xl shadow-lg transition flex items-center gap-2">
                     <i data-lucide="check" class="w-5 h-5"></i> 확인
                 </button>
-                <button onclick="closeWinnerModal(true)" class="bg-slate-700 hover:bg-slate-600 text-white font-bold text-lg px-6 py-3.5 rounded-2xl transition flex items-center gap-2">
+                <button onclick="closeWinnerModal(true)" class="bg-white hover:bg-amber-50 text-amber-900 border border-amber-300 font-bold text-lg px-6 py-3.5 rounded-2xl transition flex items-center gap-2">
                     <i data-lucide="rotate-cw" class="w-5 h-5"></i> 바로 다시 돌리기
                 </button>
             </div>
@@ -292,22 +292,30 @@
     </div>
 
     <!-- 토스트 알림 메시지 박스 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-800 border border-indigo-400/50 text-white px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <i data-lucide="info" class="w-5 h-5 text-indigo-400"></i>
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-amber-950 border border-amber-400/60 text-amber-50 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <i data-lucide="info" class="w-5 h-5 text-amber-400"></i>
         <span id="toast-msg" class="font-medium text-sm md:text-base">알림 메시지</span>
     </div>
 
     <!-- 하단 푸터 (제작자 표시) -->
-    <footer class="max-w-7xl w-full mx-auto mt-6 pt-3 text-center text-xs md:text-sm text-indigo-200/70">
-        Made by <span class="font-bold text-indigo-300">이세혁</span>
+    <footer class="max-w-7xl w-full mx-auto mt-6 pt-3 text-center text-xs md:text-sm text-amber-900/70">
+        Made by <span class="font-bold text-amber-900">이세혁</span>
     </footer>
 
     <script>
-        // --- 전역 상태 관리 ---
+        // 기본 예시 학생 명단
         let originalStudents = [
-            "김민준", "이서연", "박도윤", "최지우", "정하준", 
-            "강서윤", "조예준", "윤하은", "장시우", "임지민", 
-            "한주원", "오지유", "서건우", "신채원", "권유준", "황수아"
+            "김민준", "이서연", "박도윤", "최지우", "정하준",
+            "강서윤", "조예준", "윤하은", "장시우", "임지민",
+            "한주원", "오지유", "서건우", "신채원", "권유준",
+            "황수아", "송민재", "전서아", "홍은우", "유하린"
+        ];
+
+        // 룰렛 색상 팔레트 (황금색 테마와 어울리는 럭셔리 골드 & 웜톤 컬러)
+        const sliceColors = [
+            '#d97706', '#eab308', '#b45309', '#f59e0b', 
+            '#ca8a04', '#ea580c', '#c2410c', '#a16207', 
+            '#f59e0b', '#d97706', '#eab308', '#b45309'
         ];
         let activeStudents = [...originalStudents]; // 현재 룰렛에 남아있는 학생들
         let pickedHistory = []; // 뽑힌 학생 기록
@@ -324,13 +332,6 @@
         let soundEnabled = true;
         let synth = null;
         let tickSynth = null;
-
-        // 룰렛 색상 팔레트 (TV 화면에서 시인성이 좋고 세련된 컬러)
-        const sliceColors = [
-            '#6366f1', '#ec4899', '#14b8a6', '#f59e0b', 
-            '#8b5cf6', '#06b6d4', '#f43f5e', '#10b981', 
-            '#3b82f6', '#eab308', '#a855f7', '#0ea5e9'
-        ];
 
         // --- 초기화 ---
         window.onload = function() {
@@ -430,15 +431,15 @@
             const optR = document.getElementById('roulette-options');
 
             if (mode === 'roulette') {
-                tabR.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all bg-indigo-600 text-white shadow-md flex items-center gap-2";
-                tabG.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all text-slate-300 hover:text-white flex items-center gap-2";
+                tabR.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all bg-gradient-to-r from-amber-500 to-yellow-600 text-white shadow-md flex items-center gap-2";
+                tabG.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all text-amber-800 hover:text-amber-950 flex items-center gap-2";
                 viewR.classList.remove('hidden');
                 viewG.classList.add('hidden');
                 optR.classList.remove('hidden');
                 resizeCanvas();
             } else {
-                tabG.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all bg-emerald-600 text-white shadow-md flex items-center gap-2";
-                tabR.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all text-slate-300 hover:text-white flex items-center gap-2";
+                tabG.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all bg-gradient-to-r from-amber-500 to-yellow-600 text-white shadow-md flex items-center gap-2";
+                tabR.className = "px-5 py-2.5 rounded-xl font-bold text-sm md:text-base transition-all text-amber-800 hover:text-amber-950 flex items-center gap-2";
                 viewG.classList.remove('hidden');
                 viewG.classList.add('flex');
                 viewR.classList.add('hidden');
@@ -519,8 +520,8 @@
             }
             container.classList.remove('hidden');
             list.innerHTML = pickedHistory.map((name, idx) => 
-                `<span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-600 text-indigo-200 text-xs font-medium px-2.5 py-1 rounded-lg">
-                    <span class="text-slate-400">${idx+1}.</span> ${name}
+                `<span class="inline-flex items-center gap-1 bg-white border border-amber-300 text-amber-900 text-xs font-medium px-2.5 py-1 rounded-lg">
+                    <span class="text-amber-500">${idx+1}.</span> ${name}
                 </span>`
             ).join('');
         }
@@ -549,9 +550,9 @@
                 // 명단이 없을 때 빈 원 그리기
                 ctx.beginPath();
                 ctx.arc(center, center, radius, 0, 2 * Math.PI);
-                ctx.fillStyle = '#1e293b';
+                ctx.fillStyle = '#fef3c7';
                 ctx.fill();
-                ctx.fillStyle = '#94a3b8';
+                ctx.fillStyle = '#92400e';
                 ctx.font = 'bold 20px "Noto Sans KR"';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
@@ -671,7 +672,7 @@
                 particleCount: 150,
                 spread: 80,
                 origin: { y: 0.6 },
-                colors: ['#6366f1', '#ec4899', '#eab308', '#14b8a6', '#ffffff']
+                colors: ['#f59e0b', '#eab308', '#fef08a', '#d97706', '#ffffff']
             });
 
             // 당첨 모달 표시
@@ -745,26 +746,26 @@
         function renderGroups() {
             const container = document.getElementById('groups-result');
             const badgeColors = [
-                'from-indigo-500 to-blue-600',
-                'from-emerald-500 to-teal-600',
-                'from-pink-500 to-rose-600',
-                'from-amber-500 to-orange-600',
-                'from-purple-500 to-violet-600',
-                'from-cyan-500 to-sky-600'
+                'from-amber-500 to-yellow-600',
+                'from-yellow-500 to-amber-600',
+                'from-orange-500 to-amber-600',
+                'from-amber-600 to-orange-700',
+                'from-yellow-600 to-amber-700',
+                'from-amber-400 to-yellow-500'
             ];
 
             container.innerHTML = generatedGroups.map((members, idx) => {
                 const colorClass = badgeColors[idx % badgeColors.length];
                 const delay = idx * 0.08;
                 return `
-                <div class="animate-card bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col" style="animation-delay: ${delay}s">
+                <div class="animate-card bg-white/90 border border-amber-200 rounded-2xl overflow-hidden shadow-md flex flex-col" style="animation-delay: ${delay}s">
                     <div class="bg-gradient-to-r ${colorClass} px-4 py-2.5 flex items-center justify-between">
                         <span class="font-bold text-white text-lg">${idx + 1}모둠</span>
-                        <span class="bg-black/25 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">${members.length}명</span>
+                        <span class="bg-black/20 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">${members.length}명</span>
                     </div>
                     <div class="p-4 flex flex-wrap gap-2">
                         ${members.map(m => `
-                            <span class="bg-slate-900/90 border border-slate-600/70 text-slate-100 font-bold text-base px-3.5 py-1.5 rounded-xl shadow-sm">
+                            <span class="bg-amber-50 border border-amber-200 text-amber-950 font-bold text-base px-3.5 py-1.5 rounded-xl shadow-sm">
                                 ${m}
                             </span>
                         `).join('')}
